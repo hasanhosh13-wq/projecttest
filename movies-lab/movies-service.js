@@ -28,3 +28,12 @@ export const allHaveDirector = movies =>
 // 3.8 - שמות השחקנים
 export const getCastNames = movie =>
     movie.cast.map(actor => actor.name);
+// 3.9 - סרטים לפי במאי
+export const getDirectorTitles = (movies, directorName) =>
+    movies.filter(movie => movie.director.name === directorName)
+          .map(movie => movie.title);
+
+// 3.10 - הסרטים עם הדירוג הגבוה ביותר
+export const getTopRated = (movies, count) =>
+    [...movies].sort((a, b) => b.rating - a.rating)
+               .slice(0, count);

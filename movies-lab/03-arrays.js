@@ -27,3 +27,10 @@ console.log(service.allHaveDirector(movies));
 // 3.8
 const interstellar = service.getById(movies, 3);
 console.log(service.getCastNames(interstellar));
+// 3.9
+console.log(service.getDirectorTitles(movies, "Christopher Nolan"));
+
+// 3.10
+const top3 = service.getTopRated(movies, 3);
+console.log(top3.map(movie => `${movie.title}:${movie.rating}`));
+console.log(movies[0].title);
