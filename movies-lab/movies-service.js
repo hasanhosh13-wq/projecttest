@@ -1,0 +1,30 @@
+// 3.2 - רשימת שמות הסרטים
+export const getTitles = movies =>
+    movies.map(movie => movie.title);
+
+// 3.3 - סרטים זמינים לצפייה
+export const getAvailable = movies =>
+    movies.filter(movie => movie.available);
+
+// 3.4 - חיפוש סרט לפי מזהה
+export const getById = (movies, id) =>
+    movies.find(movie => movie.id === id);
+// 3.5 - סינון סרטים לפי ז'אנר
+export const getByGenre = (movies, genre) =>
+    movies.filter(movie => movie.genres.includes(genre));
+
+// 3.6 - חיפוש סרט לפי שם
+export const searchByTitle = (movies, text) =>
+    movies.filter(movie =>
+        movie.title.toLowerCase().includes(text.toLowerCase())
+    );
+    // 3.7 - בדיקת תנאים
+export const hasMoviesBefore = (movies, year) =>
+    movies.some(movie => movie.year < year);
+
+export const allHaveDirector = movies =>
+    movies.every(movie => movie.director?.name);
+
+// 3.8 - שמות השחקנים
+export const getCastNames = movie =>
+    movie.cast.map(actor => actor.name);
