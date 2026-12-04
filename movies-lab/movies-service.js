@@ -37,3 +37,15 @@ export const getDirectorTitles = (movies, directorName) =>
 export const getTopRated = (movies, count) =>
     [...movies].sort((a, b) => b.rating - a.rating)
                .slice(0, count);
+               // 4.2 - הוספת סרט
+export const addMovie = (movies, movie) =>
+    [...movies, movie];
+// 4.3 - מחיקת סרט
+export const removeMovie = (movies, id) =>
+    movies.filter(movie => movie.id !== id);
+
+// 4.4 - עדכון דירוג
+export const updateRating = (movies, id, rating) =>
+    movies.map(movie =>
+        movie.id === id ? { ...movie, rating } : movie
+    );
