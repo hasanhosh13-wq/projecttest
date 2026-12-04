@@ -32,3 +32,27 @@ console.log(service.getById(movies, 5).rating,
 
 console.log(movies[0] === rated[0],
             movies[4] === rated[4]);
+            const moved = service.updateDirectorCountry(movies, 2, "Canada");
+console.log(moved[1].director.country);
+
+const review = {
+    score: 9,
+    text: "So funny",
+    author: { username: "maya_r", country: "IL" }
+};
+
+const reviewed = service.addReview(movies, 5, review);
+console.log(reviewed[4].reviews.length);
+
+let result = service.addMovie(movies, coco);
+result = service.updateRating(result, 7, 8.6);
+result = service.addReview(result, 7, review);
+
+const newData = {
+    ...data,
+    updatedAt: "2026-10-24",
+    movies: result
+};
+
+writeFileSync("movies-updated.json", JSON.stringify(newData, null, 2));
+console.log("Saved", result.length, "movies");

@@ -49,3 +49,16 @@ export const updateRating = (movies, id, rating) =>
     movies.map(movie =>
         movie.id === id ? { ...movie, rating } : movie
     );
+    export const updateDirectorCountry = (movies, id, country) =>
+    movies.map(movie =>
+        movie.id === id
+            ? { ...movie, director: { ...movie.director, country } }
+            : movie
+    );
+
+export const addReview = (movies, id, review) =>
+    movies.map(movie =>
+        movie.id === id
+            ? { ...movie, reviews: [...movie.reviews, review] }
+            : movie
+    );
